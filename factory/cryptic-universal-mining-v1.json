@@ -1,0 +1,58 @@
+{
+  "schema": "cryptic.gaia-factory-mining.v1",
+  "project_title": "CRYPTIC",
+  "version": "1.0.0",
+  "status": "factory_integration_contract",
+  "domains": [
+    "knowledge",
+    "repository",
+    "data",
+    "digital_asset",
+    "computational",
+    "infrastructure"
+  ],
+  "job_lifecycle": [
+    "register_source",
+    "authorize_read_only_scope",
+    "plan_bounded_job",
+    "discover",
+    "normalize_hash",
+    "append_observation",
+    "correlate",
+    "propose_artifact",
+    "test",
+    "adam_validate",
+    "package_promote",
+    "telemetry_learn"
+  ],
+  "defaults": {
+    "local_first": true,
+    "read_only_sources": true,
+    "default_record_limit": 100,
+    "maximum_record_limit": 1000,
+    "require_timeout": true,
+    "require_cancellation": true,
+    "require_checkpointing": true,
+    "retry_creates_new_attempt_receipt": true
+  },
+  "preservation": {
+    "delete_existing": false,
+    "overwrite_existing": false,
+    "preserve_duplicate_observations": true,
+    "preserve_divergent_branches": true,
+    "synthesize_new_artifact": true,
+    "retain_failed_attempts": true
+  },
+  "gates": [
+    "observe",
+    "propose",
+    "validate",
+    "promote"
+  ],
+  "dependencies": {
+    "discovery": "Azazeleous/CRYPTIC",
+    "operator_ui": "machackabook/Cryptic",
+    "admission": "machackabook/Project-NexusCryptic",
+    "receipts": "machackabook/NEXUS-SENTINEL-LEDGER"
+  }
+}
