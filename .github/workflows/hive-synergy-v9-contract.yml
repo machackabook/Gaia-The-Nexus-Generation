@@ -1,0 +1,42 @@
+name: Hive Synergy V9 Contract
+
+on:
+  pull_request:
+    paths:
+      - "docs/HIVE-SYNERGY-V9-ARCHITECTURE.md"
+      - "factory/hive-synergy-v9.json"
+      - ".github/workflows/hive-synergy-v9-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/HIVE-SYNERGY-V9-ARCHITECTURE.md"
+      - "factory/hive-synergy-v9.json"
+      - ".github/workflows/hive-synergy-v9-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate V9 manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("factory/hive-synergy-v9.json")
+          data = json.loads(p.read_text())
+          assert data["schema"] == "gaia.hive-synergy.v9"
+          assert data["protocol"] == "nexus-hive-mesh/9"
+          assert data["execution"]["arbitrary_shell"] is False
+          assert data["execution"]["financial_actions"] is False
+          assert data["evidence"]["production_enrollment_claimed"] is False
+          print("Hive Synergy V9 contract valid")
+          PY
+      - name: Check architecture document
+        run: test -s docs/HIVE-SYNERGY-V9-ARCHITECTURE.md
