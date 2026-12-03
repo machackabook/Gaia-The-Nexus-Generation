@@ -1,0 +1,42 @@
+{
+  "schema": "gaia.hive-synergy.v9",
+  "protocol": "nexus-hive-mesh/9",
+  "version": "9.0.0",
+  "status": "candidate_integration",
+  "nodes": ["samsung-termux", "chromeos-crostini-debian"],
+  "triforce": {
+    "raven": "observe",
+    "eyte": "interpret",
+    "adam": ["observe", "propose", "validate", "promote"]
+  },
+  "layers": {
+    "nexus": ["node_identity", "task_queue", "authenticated_envelope", "append_only_receipts"],
+    "gaia": ["factory_admission", "ci", "release_evidence"],
+    "cryptic": ["authorized_read_only_discovery", "source_provenance"],
+    "stripe": ["hosted_checkout", "authenticated_webhook", "idempotent_entitlement"]
+  },
+  "transport": {
+    "encryption": "AES-256-GCM",
+    "key_source": "out_of_band_32_byte_secret",
+    "trusted_sender_allowlist": true,
+    "protocol_version_required": true
+  },
+  "execution": {
+    "default_mode": "propose_only",
+    "automatic_actions": ["health_snapshot", "tool_inventory"],
+    "arbitrary_shell": false,
+    "arbitrary_scripts": false,
+    "network_scanning": false,
+    "repository_writes": false,
+    "package_installation": false,
+    "financial_actions": false
+  },
+  "evidence": {
+    "hash_chain_ledger": true,
+    "result_sha256": true,
+    "ci_required": true,
+    "device_smoke_test_required": true,
+    "production_enrollment_claimed": false
+  },
+  "promotion_gates": ["observe", "propose", "validate", "promote", "execute", "verify", "release"]
+}

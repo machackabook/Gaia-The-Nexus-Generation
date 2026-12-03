@@ -123,3 +123,13 @@ Licensing will be declared explicitly before the first external commercial distr
 Gaia now has an additive factory contract for bounded six-domain discovery jobs. The factory schedules authorized read-only adapters, records provenance, retains failed attempts, and routes candidate improvements through ADAM's Observe → Propose → Validate → Promote gates.
 
 See `docs/CRYPTIC_UNIVERSAL_MINING_FACTORY.md` and `factory/cryptic-universal-mining-v1.json`. This is an integration contract, not a claim that all worker adapters are deployed.
+
+## Hive Synergy V9 — Cognition Mesh
+
+The V9 integration contract now connects the RAVEN/EYTE/ADAM TriforceSynergy with NEXUS node identity and receipts, Gaia factory admission, CRYPTIC read-only discovery, and the separate Stripe payment boundary.
+
+- Architecture: [Hive Synergy V9](docs/HIVE-SYNERGY-V9-ARCHITECTURE.md)
+- Machine-readable contract: [factory/hive-synergy-v9.json](factory/hive-synergy-v9.json)
+- Runtime implementation and tests: [Nexus_Core](https://github.com/machackabook/Nexus_Core/tree/main/gaia/nexus)
+
+The runtime is a candidate integration until repository checks and real Samsung/Crostini device smoke tests pass. The documentation does not claim that nodes are enrolled or that encryption keys have been exchanged.
