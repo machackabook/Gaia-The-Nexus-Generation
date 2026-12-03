@@ -106,3 +106,27 @@ Hive may observe operational state and report verified deployment/activation tel
 ## Evidence status
 
 A code file, CI workflow, and unit tests have been added to the Nexus_Core V9 branch. A passing CI run, live Termux/Crostini test, and production enrollment are separate evidence gates and must not be represented as complete until observed.
+
+## GitHub tooling
+
+On Crostini, install the official GitHub CLI release archive downloaded from GitHub. For a .tar.gz release asset, extract with tar rather than unzip:
+
+~~~bash
+case "$(dpkg --print-architecture)" in
+  amd64) GH_ASSET="linux_amd64" ;;
+  arm64) GH_ASSET="linux_arm64" ;;
+  *) echo "Unsupported Debian architecture"; exit 1 ;;
+esac
+ARCHIVE="$(ls -t "$HOME"/Downloads/gh_*_"$GH_ASSET".tar.gz 2>/dev/null | head -n 1 || true)"
+test -n "$ARCHIVE" || { echo "Download the matching gh release archive into ~/Downloads first."; exit 1; }
+mkdir -p "$HOME/.local/opt" "$HOME/.local/bin"
+tar -xzf "$ARCHIVE" -C "$HOME/.local/opt"
+GH_BIN="$(find "$HOME/.local/opt" -type f -path '*/bin/gh' -print -quit)"
+test -x "$GH_BIN" && ln -sfn "$GH_BIN" "$HOME/.local/bin/gh"
+mkdir -p "$HOME/.config/fish/conf.d"
+printf '%s\n' 'fish_add_path -m "$HOME/.local/bin"' > "$HOME/.config/fish/conf.d/nexus-path.fish"
+gh --version
+gh auth login
+~~~
+
+The gh executable is distributed as a release binary; ghapi is a separate Python library, not a replacement for the CLI.
