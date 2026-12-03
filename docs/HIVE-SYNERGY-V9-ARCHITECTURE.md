@@ -82,7 +82,7 @@ pkg install -y python git openssl jq
 python -m pip install --user cryptography
 ~~~
 
-The runtime and command reference are maintained in Nexus_Core. This Gaia document is the integration contract; it does not claim that the Samsung and Crostini nodes have already enrolled, exchanged keys, or completed a live handshake.
+The runtime includes an optional Gemini-over-Colab SSH proposal adapter, disabled by default. When explicitly enabled, it receives a bounded host summary and can select only the same fixed read-only action allowlist; every suggestion still passes ADAM validation. The runtime and command reference are maintained in Nexus_Core. This Gaia document is the integration contract; it does not claim that the Samsung and Crostini nodes have already enrolled, exchanged keys, or completed a live handshake.
 
 ## Encryption and trust
 
