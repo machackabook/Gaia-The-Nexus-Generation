@@ -116,3 +116,10 @@ The next milestone is not more abstraction. It is a verified customer transactio
 ## License
 
 Licensing will be declared explicitly before the first external commercial distribution. Until then, treat the repository as an architectural publication rather than an implicit grant of commercial rights.
+
+
+## CRYPTIC Universal Mining Factory Integration
+
+Gaia now has an additive factory contract for bounded six-domain discovery jobs. The factory schedules authorized read-only adapters, records provenance, retains failed attempts, and routes candidate improvements through ADAM's Observe → Propose → Validate → Promote gates.
+
+See `docs/CRYPTIC_UNIVERSAL_MINING_FACTORY.md` and `factory/cryptic-universal-mining-v1.json`. This is an integration contract, not a claim that all worker adapters are deployed.
