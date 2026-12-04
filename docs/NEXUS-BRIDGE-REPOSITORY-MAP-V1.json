@@ -1,0 +1,39 @@
+{
+  "schema": "NEXUS-BRIDGE-REPOSITORY-MAP/1",
+  "status": "proposed",
+  "protocol": "NEXUS-BRIDGE/1",
+  "tdoc": "tdoc-net-secure-framework-0001§",
+  "repositories": [
+    {
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "visibility": "public",
+      "role": "public-architecture-and-publication-boundary",
+      "contract": "docs/NEXUS-BRIDGE-FEDERATION-V1.md"
+    },
+    {
+      "repository": "Azazeleous/CRYPTIC",
+      "visibility": "public",
+      "role": "runtime-capabilities-device-enrollment-and-adapter-contracts",
+      "contract": "docs/NEXUS-BRIDGE-ADAPTER-CONTRACT-V1.md"
+    }
+  ],
+  "private_runtime": {
+    "location": "operator-controlled-enrolled-management-host",
+    "public_api": false,
+    "secrets_in_git": false,
+    "policy_authority": "Nexus broker and independently managed operator policy"
+  },
+  "workers": [
+    "chatgpt-analysis",
+    "codex-repository",
+    "chrome-browser",
+    "authorized-desktop-host",
+    "webrtc-media"
+  ],
+  "promotion": "ORCHBENCH -> LIVE_EXECUTION -> ADAM_PROOF_GATES -> PRODUCTION_VERIFIED -> ARCHBENCHSHOP",
+  "notes": [
+    "Repository map records intended interfaces, not proof that workers or services are deployed.",
+    "Private repositories, endpoints, credentials, device identifiers, and session data are intentionally omitted.",
+    "Public pages are presentation and consent surfaces, not authorization authorities."
+  ]
+}
