@@ -1,0 +1,54 @@
+name: Phase X — GAIA Factory Contract
+
+on:
+  push:
+    branches:
+      - "phase-x/**"
+  pull_request:
+    paths:
+      - "factory/**"
+      - "docs/**"
+      - ".github/workflows/phase-x-verification.yml"
+      - "README.md"
+      - "SECURITY.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-x-gaia-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate factory contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          contract = json.loads(Path("factory/cryptic-universal-mining-v1.json").read_text())
+          assert contract["schema"] == "cryptic.gaia-factory-mining.v1"
+          assert len(contract["domains"]) == 6
+          assert contract["defaults"]["read_only_sources"] is True
+          assert contract["defaults"]["require_timeout"] is True
+          assert contract["defaults"]["require_cancellation"] is True
+          assert contract["preservation"]["delete_existing"] is False
+          assert contract["preservation"]["overwrite_existing"] is False
+          assert contract["gates"] == ["observe", "propose", "validate", "promote"]
+          print("Factory contract: valid")
+          PY
+      - name: Verify publication surfaces
+        run: |
+          test -s README.md
+          test -s SECURITY.md
+          test -s docs/FACTORY-ROADMAP.md
+          echo "Publication surfaces: present"
