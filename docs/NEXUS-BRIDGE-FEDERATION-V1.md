@@ -141,3 +141,13 @@ ADAM remains `Observe -> Propose -> Validate -> Promote`. Cain and Abel particip
 - Private orchestration and operator policy remain in the private Nexus workspaces and are not mirrored into this public document.
 
 **Status:** proposed architecture. Broker deployment, Chrome worker, host agent, signaling service, STUN/TURN deployment, and production verification remain separate implementation gates.
+
+## Standards and browser references
+
+- [RFC 8445 — Interactive Connectivity Establishment (ICE)](https://www.rfc-editor.org/rfc/rfc8445.html)
+- [RFC 8489 — Session Traversal Utilities for NAT (STUN)](https://www.rfc-editor.org/rfc/rfc8489.html)
+- [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [RFC 8835 — Transports for WebRTC](https://www.rfc-editor.org/rfc/rfc8835.html)
+- [MDN — MediaDevices.getDisplayMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia)
+
+The browser screen-capture API requires a secure context and a fresh user-mediated selection/permission for each capture request; it is not a silent or persistent desktop-control API.
