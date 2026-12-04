@@ -1,0 +1,58 @@
+name: PHASE XXX - GAIA Unified CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-xxx-gaia-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint-contract-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint tools
+        run: python -m pip install --upgrade pip ruff yamllint
+      - name: Workflow YAML lint
+        run: yamllint -d relaxed .github/workflows/phase-xxx-unified-ci.yml
+      - name: Python lint
+        run: |
+          if find . -type f -name '*.py' -not -path './.git/*' -print -quit | grep -q .; then
+            ruff check .
+            ruff format --check .
+            python -m compileall -q .
+          else
+            echo "No Python sources present; Python lint skipped."
+          fi
+      - name: Factory contract smoke test
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("factory/cryptic-universal-mining-v1.json")
+          data = json.loads(p.read_text())
+          assert data["schema"] == "cryptic.gaia-factory-mining.v1"
+          assert len(data["domains"]) == 6
+          assert data["defaults"]["read_only_sources"] is True
+          assert data["defaults"]["require_timeout"] is True
+          assert data["defaults"]["require_cancellation"] is True
+          assert data["preservation"]["delete_existing"] is False
+          assert data["preservation"]["overwrite_existing"] is False
+          print("GAIA factory contract: OK")
+          PY
+      - name: Publication surfaces smoke test
+        run: |
+          test -s README.md
+          test -s SECURITY.md
+          test -s docs/FACTORY-ROADMAP.md
+          git diff --check
