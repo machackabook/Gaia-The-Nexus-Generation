@@ -56,3 +56,8 @@ Use these states consistently:
 - **Not applicable** — the check does not apply to that surface.
 
 A homepage response alone is not a security certification. Keep authentication, least privilege, secret storage, and audit evidence separate from public page availability.
+
+
+## GAIA City Forge integration — pending publication
+
+The AXS public topology page has a proposed optional City Forge route at https://machackabook.github.io/Welcome-Sentience/city/. The destination is being published through the separate Welcome-Sentience Pages workflow. Do not treat the route as live until Welcome-Sentience PR #4 is merged and the resulting Pages deployment succeeds. The link does not enroll visitors, grant device access, or transmit AXS page data.
