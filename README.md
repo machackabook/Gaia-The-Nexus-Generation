@@ -126,4 +126,4 @@ See `docs/CRYPTIC_UNIVERSAL_MINING_FACTORY.md` and `factory/cryptic-universal-mi
 
 ## NEXUS NCBRE Integration
 
-NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE factory scheduling contract](NCBRE_FACTORY_CONTRACT_V1.md).
+NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE factory scheduling contract](docs/integrations/NCBRE_FACTORY_CONTRACT_V1.md).
