@@ -123,3 +123,7 @@ Licensing will be declared explicitly before the first external commercial distr
 Gaia now has an additive factory contract for bounded six-domain discovery jobs. The factory schedules authorized read-only adapters, records provenance, retains failed attempts, and routes candidate improvements through ADAM's Observe → Propose → Validate → Promote gates.
 
 See `docs/CRYPTIC_UNIVERSAL_MINING_FACTORY.md` and `factory/cryptic-universal-mining-v1.json`. This is an integration contract, not a claim that all worker adapters are deployed.
+
+## NEXUS NCBRE Integration
+
+NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE factory scheduling contract](NCBRE_FACTORY_CONTRACT_V1.md).
