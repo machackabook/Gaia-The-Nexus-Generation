@@ -1,0 +1,44 @@
+{
+  "schema": "gaia.omnimesh.factory-contract.v1",
+  "status": "PROPOSED_PENDING_REVIEW",
+  "upstream": {
+    "repository": "machackabook/Cryptic",
+    "pull_request": 35,
+    "commit": "6709bc70f978f9864eaa44328fab00107a9d6024"
+  },
+  "factory_role": "composition and adapter registration only",
+  "adapters": [
+    "GPUComputeProvider",
+    "EvolutionThread",
+    "CompactTargetEngine",
+    "OmniMeshTransport",
+    "TDOC-CRYPTIC-QUINE"
+  ],
+  "proof_authority": {
+    "header_pow": "independent CPU/reference verification required",
+    "consensus": "Bitcoin consensus implementation plus contextual chain state required",
+    "network_acceptance": "independent node observation required"
+  },
+  "promotion": [
+    "OBSERVE",
+    "PROPOSE",
+    "VALIDATE",
+    "PROMOTE"
+  ],
+  "gates": [
+    "static checks",
+    "sandboxed execution",
+    "regression suite",
+    "CAIN evidence",
+    "ABEL independent evidence",
+    "explicit authorization",
+    "append-only receipt"
+  ],
+  "constraints": [
+    "no silent replacement of existing factory modules",
+    "no code execution merely because manifest hash matches",
+    "no secrets in public repository",
+    "pin upstream immutable commit",
+    "no promotion on missing evidence"
+  ]
+}
