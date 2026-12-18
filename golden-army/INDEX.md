@@ -61,11 +61,19 @@ The provenance record identifies:
 
 The current publication contains the v3 runtime and v2 registry source. The v1/v2 engine source files are recorded as lineage in the manifest but are not represented as files in this public snapshot.
 
+## Verification status — 2026-12-18
+
+- **Git merge:** PR #17 merged to `main`; merge commit `a3caf9ba375ba279e6d0c44722f747508ba9b6d3`.
+- **Repository publication:** README, attribution document, v3 runtime, v2 registry, provenance JSON, runtime guide, and this index are present on `main`.
+- **CI result on PR head:** two existing repository workflows reported failure: `PHASE XXX - GAIA Unified CI` (run 9) and `Phase X — GAIA Factory Contract` (run 7). The job-log endpoint was unavailable during this inspection, so the failing steps/root causes are not asserted here.
+- **Runtime execution:** not independently run or verified in this publication.
+- **Live service/deployment:** not established by these repository checks.
+
 ## Verification boundary
 
-- **Verified from GitHub:** source and provenance records exist in the private source repository; this public branch stages the corresponding v3 runtime, v2 registry, attribution document, and manifest.
+- **Verified from GitHub:** source and provenance records exist in the private source repository; the corresponding v3 runtime, v2 registry, attribution document, and manifest are published on the public fork's main branch.
 - **Not claimed:** successful execution on a production host, continuous daemon operation, deployment, external distribution, formal legal registration, or legal determination of ownership.
-- **Promotion rule:** mark the runtime operational only after a reproducible run, output/ledger hash check, resume test, and independent review receipt are attached.
+- **Promotion rule:** mark the runtime operational only after a reproducible run, output/ledger hash check, resume test, passing CI, and independent review receipt are attached.
 
 ## Primary references
 
