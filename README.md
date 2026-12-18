@@ -127,3 +127,16 @@ See `docs/CRYPTIC_UNIVERSAL_MINING_FACTORY.md` and `factory/cryptic-universal-mi
 ## NEXUS NCBRE Integration
 
 NEXUS NCBRE adds a Bitcoin-specific work-verification and provenance boundary. This is an additive, contract-first integration; it does not imply that a remote NCBRE service or worker is deployed. See the [NCBRE factory scheduling contract](docs/integrations/NCBRE_FACTORY_CONTRACT_V1.md).
+
+## Golden Army / GAIA Nexus — Public System Index
+
+The recovered Golden Army attribution and v3 runtime are published in this repository. The status page distinguishes source availability from verified live operation.
+
+- **System status and verification boundary:** [golden-army/INDEX.md](golden-army/INDEX.md)
+- **Copyright and provenance:** [golden-army/COPYRIGHT_AND_PROVENANCE.md](golden-army/COPYRIGHT_AND_PROVENANCE.md)
+- **Runtime guide:** [golden-army/GOLDEN_ARMY_FOREVER_README.md](golden-army/GOLDEN_ARMY_FOREVER_README.md)
+- **Runtime v3 source:** [golden-army/GoldenArmy_Eternal_Runtime_v3_Forever.py](golden-army/GoldenArmy_Eternal_Runtime_v3_Forever.py)
+- **Command registry v2:** [golden-army/NEXUS_COMMAND_REGISTRY_v2.py](golden-army/NEXUS_COMMAND_REGISTRY_v2.py)
+- **IP provenance manifest:** [golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json](golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json)
+
+**Attribution:** © 2026 Hamilton Brandon / Golden Army Protocol - All Rights Reserved.
