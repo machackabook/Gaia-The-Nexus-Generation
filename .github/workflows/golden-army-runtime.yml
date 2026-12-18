@@ -1,0 +1,46 @@
+name: Golden Army Forever Runtime Verification
+on:
+  push:
+    paths:
+      - "golden-army/**"
+      - ".github/workflows/golden-army-runtime.yml"
+  pull_request:
+    paths:
+      - "golden-army/**"
+      - ".github/workflows/golden-army-runtime.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install media encoder and probe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Python dependency
+        run: python -m pip install --upgrade pip Pillow
+      - name: Compile and unit-test
+        working-directory: golden-army
+        run: |
+          python -m py_compile GoldenArmy_Eternal_Runtime_v3_Forever.py NEXUS_COMMAND_REGISTRY_v2.py
+          python -m unittest discover -s tests -v
+      - name: Execute real one-segment render
+        working-directory: golden-army
+        run: |
+          python GoldenArmy_Eternal_Runtime_v3_Forever.py --root "$RUNNER_TEMP/ga-runtime" --segments 1 --width 64 --height 64 --fps 1 --segment-seconds 1 --max-active 1
+          test -s "$RUNNER_TEMP/ga-runtime/ledger/segments.jsonl"
+          test -s "$RUNNER_TEMP/ga-runtime/state/checkpoint.json"
+          test -s "$RUNNER_TEMP/ga-runtime/manifests/"*.json
+          test -s "$RUNNER_TEMP/ga-runtime/active/"*.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of json "$RUNNER_TEMP/ga-runtime/active/"*.mp4
+      - name: Verify resume from committed ledger
+        working-directory: golden-army
+        run: |
+          python GoldenArmy_Eternal_Runtime_v3_Forever.py --root "$RUNNER_TEMP/ga-runtime" --segments 0 --width 64 --height 64 --fps 1 --segment-seconds 1 --max-active 1
