@@ -226,7 +226,7 @@ class ForeverEngine:
                 try: self.event("SEGMENT_ERROR", {"segment_id":sid,"error":repr(exc),"failure_count":failures})
                 except OSError: pass
                 if failures >= self.max_errors: raise RuntimeError(f"stopping after {failures} consecutive segment failures") from exc
-                time.sleep(min(30.0, max(0.5, 0.5 * (2 ** min(failures - 1, 6))))
+                time.sleep(min(30.0, max(0.5, 0.5 * (2 ** min(failures - 1, 6)))))
                 continue
             if sleep_seconds: time.sleep(sleep_seconds)
         return completed
