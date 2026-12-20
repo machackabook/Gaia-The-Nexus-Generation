@@ -140,3 +140,12 @@ The recovered Golden Army attribution and v3 runtime are published in this repos
 - **IP provenance manifest:** [golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json](golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json)
 
 **Attribution:** © 2026 Hamilton Brandon / Golden Army Protocol - All Rights Reserved.
+
+## I/O-KOMPRESS / perpetual energy scheduling workstream
+
+**Canonical implementation:** [Azazeleous/CRYPTIC](https://github.com/Azazeleous/CRYPTIC)  
+**Change record:** [CRYPTIC PR #75](https://github.com/Azazeleous/CRYPTIC/pull/75), merged as `7b78d861f24c2068b5b6d230cbde2facb3902e3b`.
+
+The merged implementation provides bounded Bun → uv/Python compressed ingestion, per-chunk and whole-stream SHA-256 receipts, configurable Parquet compression/encoding profiles, and a stationary empirical Bellman adapter over measured battery, queue, channel, harvested-power, RF-output-power, and output-frequency telemetry.
+
+**Status:** code and CI verification are merged in CRYPTIC. Physical device telemetry, RF measurements, and hardware actuation remain pending because registered remote devices are offline. No perpetual-energy guarantee, continuous-time HJB/real-options solver, or cryptographic collision search is claimed. MD5 remains legacy identification only; ADAM remains the promotion gate.
