@@ -140,3 +140,9 @@ The recovered Golden Army attribution and v3 runtime are published in this repos
 - **IP provenance manifest:** [golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json](golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json)
 
 **Attribution:** © 2026 Hamilton Brandon / Golden Army Protocol - All Rights Reserved.
+
+## I/O-KOMPRESS / perpetual energy scheduling workstream
+
+The implementation candidate is tracked in [Azazeleous/CRYPTIC PR #75](https://github.com/Azazeleous/CRYPTIC/pull/75), the canonical code/evidence repository for this integration. It adds bounded Bun → uv/Python compressed ingestion, per-chunk and whole-stream SHA-256 receipts, configurable Parquet compression/encoding profiles, and a stationary empirical Bellman adapter over measured battery, queue, channel, harvested-power, RF-output-power, and output-frequency telemetry.
+
+**Status:** candidate under CI and independent review; not production-promoted. The Bun/uv/Python and PyArrow codec conformance workflow passed on the prior candidate revision and is rerunning after the latest energy-state refinement. No live RF hardware, perpetual-energy guarantee, continuous-time HJB/real-options solver, or cryptographic collision search is claimed. MD5 is legacy identification only; ADAM remains the promotion gate.
