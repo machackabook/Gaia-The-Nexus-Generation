@@ -143,6 +143,9 @@ The recovered Golden Army attribution and v3 runtime are published in this repos
 
 ## I/O-KOMPRESS / perpetual energy scheduling workstream
 
-The implementation candidate is tracked in [Azazeleous/CRYPTIC PR #75](https://github.com/Azazeleous/CRYPTIC/pull/75), the canonical code/evidence repository for this integration. It adds bounded Bun → uv/Python compressed ingestion, per-chunk and whole-stream SHA-256 receipts, configurable Parquet compression/encoding profiles, and a stationary empirical Bellman adapter over measured battery, queue, channel, harvested-power, RF-output-power, and output-frequency telemetry.
+**Canonical implementation:** [Azazeleous/CRYPTIC](https://github.com/Azazeleous/CRYPTIC)  
+**Change record:** [CRYPTIC PR #75](https://github.com/Azazeleous/CRYPTIC/pull/75), merged as `7b78d861f24c2068b5b6d230cbde2facb3902e3b`.
 
-**Status:** candidate under CI and independent review; not production-promoted. The Bun/uv/Python and PyArrow codec conformance workflow passed on the prior candidate revision and is rerunning after the latest energy-state refinement. No live RF hardware, perpetual-energy guarantee, continuous-time HJB/real-options solver, or cryptographic collision search is claimed. MD5 is legacy identification only; ADAM remains the promotion gate.
+The merged implementation provides bounded Bun → uv/Python compressed ingestion, per-chunk and whole-stream SHA-256 receipts, configurable Parquet compression/encoding profiles, and a stationary empirical Bellman adapter over measured battery, queue, channel, harvested-power, RF-output-power, and output-frequency telemetry.
+
+**Status:** code and CI verification are merged in CRYPTIC. Physical device telemetry, RF measurements, and hardware actuation remain pending because registered remote devices are offline. No perpetual-energy guarantee, continuous-time HJB/real-options solver, or cryptographic collision search is claimed. MD5 remains legacy identification only; ADAM remains the promotion gate.
