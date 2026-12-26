@@ -1,0 +1,235 @@
+{
+  "schema": "gaia.public.project-index.v1",
+  "updated_at": "2026-12-26",
+  "policy": "Public source metadata is not proof of live runtime operation. Private repositories and credentials are intentionally excluded.",
+  "components": [
+    {
+      "name": "GAIA",
+      "role": "Factory architecture and runtime/control-plane model",
+      "function": "Connects compute, models, data, automation, provenance, policy and secure delivery into repeatable product workflows.",
+      "state": "Architecture published · productionization in progress"
+    },
+    {
+      "name": "NEXUS",
+      "role": "Snapshot core and integration target",
+      "function": "Coordinates the project integration boundary and preserves the canonical snapshot while peer engines and adapters remain independently versioned.",
+      "state": "Integration in progress · workflow recovery unresolved in 2026-12-04 record"
+    },
+    {
+      "name": "Nexus_Core",
+      "role": "Core runtime adapters",
+      "function": "Owns Drive federation, gateway and bridge components, provider adapters, and Android/iOS smoke projects.",
+      "state": "Source published · runtime actions separately verified"
+    },
+    {
+      "name": "Golden Atlas Forge",
+      "role": "Peer engine subsystem",
+      "function": "Provides candidate discovery, parsers, oracle/commitment tooling and bounded evaluation alongside—not instead of—the NEXUS snapshot core.",
+      "state": "Peer engine · 81-test CI result recorded 2026-12-04"
+    },
+    {
+      "name": "ADAM",
+      "role": "Independent proof and promotion gates",
+      "function": "Applies Observe → Propose → Validate → Promote. A proposal cannot authorize its own promotion.",
+      "state": "Governance contract · independent runtime gate status varies by integration"
+    },
+    {
+      "name": "CRYPTIC / NCBRE",
+      "role": "Mathematical, mining and work-verification capabilities",
+      "function": "Provides mining/geometry and Bitcoin-specific work-verification contracts with provenance. Merged contracts do not prove live workers or end-to-end mining.",
+      "state": "Contract integration · runtime not established by the cited record"
+    },
+    {
+      "name": "Memory Fabric / ANIMA",
+      "role": "Continuity and provenance model",
+      "function": "Preserves project knowledge, artifacts, decisions and history as a traceable record. ANIMA is the continuity doctrine, not a claim of a separate deployed service.",
+      "state": "Architecture vocabulary · public runtime status not asserted"
+    },
+    {
+      "name": "AXS",
+      "role": "Public topology and evidence interface",
+      "function": "Shows an interactive architectural graph, browser-local telemetry, local-file hashing and evidence export. Its public console is read-only and does not provide remote shell execution.",
+      "state": "Source published · live Pages deployment not confirmed"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Gaia — The Nexus Generation",
+      "repo": "machackabook/Gaia-The-Nexus-Generation",
+      "category": "core",
+      "state": "ARCHITECTURE PUBLISHED",
+      "description": "Public factory architecture, bounded mining/factory contracts, security policy, Golden Army provenance, and the proposed unified public hub.",
+      "links": [
+        {
+          "label": "Repository ↗",
+          "url": "https://github.com/machackabook/Gaia-The-Nexus-Generation"
+        },
+        {
+          "label": "Public site registry ↗",
+          "url": "https://github.com/machackabook/Gaia-The-Nexus-Generation/blob/main/docs/PUBLIC-SITE-REGISTRY.md"
+        }
+      ]
+    },
+    {
+      "name": "NEXUS — Snapshot Core",
+      "repo": "machackabook/NEXUS",
+      "category": "core",
+      "state": "INTEGRATION IN PROGRESS",
+      "description": "Canonical snapshot and integration target. Golden Atlas remains a peer engine; repository histories and divergent copies are preserved until file-level reconciliation.",
+      "links": [
+        {
+          "label": "Genesis control plane ↗",
+          "url": "https://github.com/machackabook/NEXUS/blob/main/docs/PHASE-X-GENESIS-CONTROL-PLANE.md"
+        },
+        {
+          "label": "Phase X20 receipts ↗",
+          "url": "https://github.com/machackabook/NEXUS/blob/main/docs/PHASE-X20-INTEGRATION-RECEIPTS.md"
+        }
+      ]
+    },
+    {
+      "name": "Nexus_Core — Adapters",
+      "repo": "machackabook/Nexus_Core",
+      "category": "adapters",
+      "state": "ADAPTER SOURCE PUBLISHED",
+      "description": "Drive federation, gateway/bridge code, provider adapters, notebooks and mobile smoke projects. Local receipt primitives are not, by themselves, distributed trust anchoring.",
+      "links": [
+        {
+          "label": "Repository ↗",
+          "url": "https://github.com/machackabook/Nexus_Core"
+        },
+        {
+          "label": "Genesis reconciliation ↗",
+          "url": "https://github.com/machackabook/Nexus_Core/blob/main/docs/PHASE-X-GENESIS-RECONCILIATION.md"
+        }
+      ]
+    },
+    {
+      "name": "Golden Atlas Forge",
+      "repo": "Azazeleous/The-Golden-Atlas-Forge",
+      "category": "engine",
+      "state": "PEER ENGINE · CI EVIDENCE RECORDED",
+      "description": "Independent engine source and history. Phase X20 records run #5 passing correctness lint, compile, smoke checks and 81 unit tests on 2026-12-04; current runtime status is not implied.",
+      "links": [
+        {
+          "label": "Repository ↗",
+          "url": "https://github.com/Azazeleous/The-Golden-Atlas-Forge"
+        },
+        {
+          "label": "Phase X20 evidence ↗",
+          "url": "https://github.com/machackabook/NEXUS/blob/main/docs/PHASE-X20-INTEGRATION-RECEIPTS.md"
+        }
+      ]
+    },
+    {
+      "name": "CRYPTIC",
+      "repo": "Azazeleous/CRYPTIC",
+      "category": "engine",
+      "state": "CONTRACTS MERGED · RUNTIME UNVERIFIED",
+      "description": "Mathematical, geometry and mining capabilities referenced by the Phase X20 integration receipts. A merged source contract is not proof of live workers or production mining.",
+      "links": [
+        {
+          "label": "Repository ↗",
+          "url": "https://github.com/Azazeleous/CRYPTIC"
+        }
+      ]
+    },
+    {
+      "name": "OMNI-KERNEL — Oracle Singularity",
+      "repo": "Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "category": "public",
+      "state": "PUBLIC SOURCE CATALOG · PAGES UNCONFIRMED",
+      "description": "Curated historical source catalog and import provenance. Archival inclusion does not establish that every imported runtime or integration is operational.",
+      "links": [
+        {
+          "label": "Source catalog ↗",
+          "url": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity/blob/main/catalog.md"
+        }
+      ]
+    },
+    {
+      "name": "The-Nexus-Generation",
+      "repo": "machackabook/The-Nexus-Generation",
+      "category": "public",
+      "state": "LEGACY / PLACEHOLDER SURFACE",
+      "description": "A small related-generation repository retained as a historical project marker, not promoted as the engineering hub.",
+      "links": [
+        {
+          "label": "Repository ↗",
+          "url": "https://github.com/machackabook/The-Nexus-Generation"
+        }
+      ]
+    },
+    {
+      "name": "NEXUS AXS",
+      "repo": "machackabook/Gaia-The-Nexus-Generation",
+      "category": "adapters",
+      "state": "INTERACTIVE SOURCE · DEPLOYMENT UNCONFIRMED",
+      "description": "The AXS source page presents an architectural topology, browser capability checks, local evidence export and local-file hashing. It explicitly does not execute remote commands.",
+      "links": [
+        {
+          "label": "AXS source ↗",
+          "url": "https://github.com/machackabook/Gaia-The-Nexus-Generation/blob/main/docs/axs/index.html"
+        },
+        {
+          "label": "Archive source ↗",
+          "url": "https://github.com/machackabook/Gaia-The-Nexus-Generation/tree/main/docs/axs"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "UNDATED · GENESIS RECORD",
+      "title": "Genesis and initial synthesis",
+      "detail": "The NEXUS Genesis Log records the synthesis of foundational project documents and creation of the repository. The source does not provide a verified creation date."
+    },
+    {
+      "date": "HISTORICAL NARRATIVE · DATE NOT STATED",
+      "title": "First Contact → Nexus Gateway",
+      "detail": "The NEXUS infographic organizes the early story into five chapters: First Contact, Building the Bridge, Ghost in the Machine, Nexus Gateway and the Nexus Directive. This is project narrative, not operational evidence."
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Public-site registry",
+      "detail": "The registry distinguishes Cryptic News as the primary public runtime entry, Welcome Sentience as a separate invitation surface, Gaia as the architecture source, and OMNI-KERNEL as the curated historical catalog."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Phase X Genesis / Phase X20",
+      "detail": "NEXUS is retained as snapshot core; Golden Atlas is a peer engine; Gaia owns factory architecture; Nexus_Core owns adapters. Forge CI run #5 recorded 81 passing tests, while NEXUS workflow registration and end-to-end federation remained unresolved."
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "Cryptic News",
+      "purpose": "Primary public site · end-to-end browser verification pending",
+      "url": "https://crypticnews.org"
+    },
+    {
+      "name": "Welcome Sentience",
+      "purpose": "Separate consent-first invitation surface",
+      "url": "https://machackabook.github.io/Welcome-Sentience/"
+    },
+    {
+      "name": "Nexus Core Gateway",
+      "purpose": "Public project gateway and adapter repository",
+      "url": "https://github.com/machackabook/Nexus_Core"
+    },
+    {
+      "name": "NEXUS Snapshot Core",
+      "purpose": "Canonical integration target and historical project record",
+      "url": "https://github.com/machackabook/NEXUS"
+    },
+    {
+      "name": "AXS topology source",
+      "purpose": "Interactive browser topology source · deployment unconfirmed",
+      "url": "https://github.com/machackabook/Gaia-The-Nexus-Generation/tree/main/docs/axs"
+    },
+    {
+      "name": "OMNI-KERNEL Catalog",
+      "purpose": "Public historical source catalog and provenance",
+      "url": "https://github.com/Azazeleous/OMNI-KERNEL-The-Oracle-Singularity"
+    }
+  ]
+}
