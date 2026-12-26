@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="The public map of GAIA, NEXUS, ADAM, Golden Atlas, CRYPTIC and the Nexus Generation.">
+<title>GAIA × NEXUS — The Public Project Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#2a3d58;--ink:#eef6ff;--muted:#a3b4c9;--cyan:#68e4f5;--gold:#ffd27a;--green:#78dfb5;--violet:#b59aff;--red:#ff9a9a;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#162b43 0,transparent 42%),radial-gradient(ellipse at 95% 15%,#241b43 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button,select,input{color:var(--ink);background:#0b1423;border:1px solid var(--line);border-radius:10px;padding:10px 12px}button{cursor:pointer}button:hover{border-color:var(--cyan)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin:auto}.top{position:sticky;top:0;z-index:10;border-bottom:1px solid #2a3d5888;background:#080d18eF;backdrop-filter:blur(14px)}.nav{display:flex;align-items:center;gap:20px;min-height:66px}.brand{font-weight:850;letter-spacing:.11em;color:var(--cyan);white-space:nowrap}.brand span{color:var(--gold)}.navlinks{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:13px}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:78px 0 48px}.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:16px 0 22px;max-width:980px}.hero p{max-width:780px;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}.hero strong{color:var(--ink)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.primary{background:var(--cyan);color:#06101b;border-color:var(--cyan);font-weight:800}.secondary{background:#111d30}
+.statusline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:#101a2bd9;color:var(--muted);font:12px ui-monospace,monospace}.led{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px currentColor}.led.good{background:var(--green)}.statusline b{color:var(--ink)}.spacer{flex:1}
+section{padding:48px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px;flex-wrap:wrap}.sectionhead h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;margin:4px 0}.sectionhead p{color:var(--muted);max-width:650px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.step{position:relative;padding:16px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#14243a,#0d1626);min-height:112px}.step b{display:block;color:var(--gold);font:700 11px ui-monospace,monospace;letter-spacing:.08em}.step span{display:block;margin-top:10px;font-weight:700}.step small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.componentgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.component{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:linear-gradient(145deg,#14243aee,#0c1422ee)}.component h3{margin:0 0 5px;color:var(--cyan);font-size:1.15rem}.component p{margin:0;color:var(--muted);font-size:14px}.component .tag{display:inline-block;margin-top:14px;color:var(--gold);font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.controls{display:flex;gap:10px;flex-wrap:wrap}.controls input{min-width:min(320px,80vw)}.projectgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.project{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#101a2bde;display:flex;flex-direction:column;min-height:260px}.project h3{margin:10px 0 6px;font-size:1.15rem}.project p{margin:0;color:var(--muted);font-size:14px}.badge{align-self:flex-start;border:1px solid #58708e;border-radius:999px;padding:4px 9px;color:var(--gold);font:700 10px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.projectmeta{margin-top:auto;padding-top:16px;color:var(--muted);font:11px/1.7 ui-monospace,monospace}.projectlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px}.projectlinks a{font-weight:700}.repo-live{color:var(--green)}.repo-warn{color:var(--gold)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.milestone{border-left:2px solid var(--cyan);padding:4px 0 6px 16px}.milestone time{color:var(--gold);font:700 11px ui-monospace,monospace}.milestone h3{margin:7px 0;font-size:1rem}.milestone p{margin:0;color:var(--muted);font-size:13px}
+.boundary{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#101a2bde}.panel h3{margin-top:0}.panel p,.panel li{color:var(--muted);font-size:14px}.panel ul{padding-left:20px}.state{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2a3d5877;font:12px ui-monospace,monospace}.state:last-child{border:0}.state b{color:var(--gold);text-align:right}
+.surfaces{display:flex;gap:12px;flex-wrap:wrap}.surface{border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:#0e1929}.surface b{display:block}.surface small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:12px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.flow{grid-template-columns:repeat(3,1fr)}.componentgrid,.projectgrid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.boundary{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:560px){.hero{padding-top:52px}.flow{grid-template-columns:repeat(2,1fr)}.componentgrid,.projectgrid,.timeline{grid-template-columns:1fr}.sectionhead{align-items:start}.statusline{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap nav"><a class="brand" href="#top">◈ GAIA <span>×</span> NEXUS</a><nav class="navlinks" aria-label="Primary"><a href="#architecture">Architecture</a><a href="#names">System names</a><a href="#projects">Projects</a><a href="#history">History</a><a href="#evidence">Evidence</a></nav></div></div>
+<header id="top" class="wrap hero">
+<div class="eyebrow">THE NEXUS GENERATION · PUBLIC PROJECT ATLAS · v1.0</div>
+<h1>One connected project.<br><span style="color:var(--cyan)">Distinct systems.</span><br>Inspectable evidence.</h1>
+<p>GAIA, NEXUS, ADAM, Golden Atlas and their peer systems are presented as one navigable engineering ecosystem—without erasing repository history, confusing architecture with deployment, or claiming a capability is live before it has proof.</p>
+<div class="hero-actions"><a class="primary" href="#projects" style="padding:11px 16px;border-radius:10px">Explore the project map ↘</a><a class="secondary" href="https://github.com/machackabook/Gaia-The-Nexus-Generation" style="padding:11px 16px;border-radius:10px">Browse source ↗</a></div>
+</header>
+<div class="wrap"><div class="statusline"><span class="led" id="api-led"></span><b id="api-state">PUBLIC SOURCE CHECK · WAITING</b><span class="spacer"></span><span id="checked-at">GitHub metadata has not yet been queried.</span><span>·</span><span>NO PRIVATE RUNTIME ACCESS</span></div></div>
+<main class="wrap">
+<section id="architecture">
+<div class="sectionhead"><div><div class="eyebrow">01 / OPERATING MODEL</div><h2>The factory loop</h2></div><p>Intent becomes a bounded build, a verified artifact, and a traceable delivery. Each stage has its own evidence boundary.</p></div>
+<div class="flow" aria-label="Factory workflow">
+<div class="step"><b>01 · INTENT</b><span>Define the work</span><small>Goal, scope, constraints</small></div>
+<div class="step"><b>02 · PLAN</b><span>Coordinate</span><small>NEXUS contracts and routing</small></div>
+<div class="step"><b>03 · COMPUTE</b><span>Run bounded work</span><small>Local, cloud, edge, provider adapters</small></div>
+<div class="step"><b>04 · BUILD</b><span>Create artifacts</span><small>Repeatable source-to-build process</small></div>
+<div class="step"><b>05 · VERIFY</b><span>ADAM proof gates</span><small>Observe → Propose → Validate → Promote</small></div>
+<div class="step"><b>06 · DELIVER</b><span>Release with provenance</span><small>Package, entitlement, telemetry</small></div>
+</div>
+</section>
+<section id="names">
+<div class="sectionhead"><div><div class="eyebrow">02 / NAMING & RESPONSIBILITIES</div><h2>What each name means</h2></div><p>The names describe separate responsibilities. A shared public map does not make them one executable process.</p></div>
+<div class="componentgrid" id="components"></div>
+</section>
+<section id="projects">
+<div class="sectionhead"><div><div class="eyebrow">03 / REPOSITORIES & PUBLIC SURFACES</div><h2>Project directory</h2></div><p>Repository metadata and latest commit information are queried from GitHub at page load. Runtime health is not inferred from repository activity.</p></div>
+<div class="controls"><input id="search" type="search" placeholder="Search names, functions, or repositories" aria-label="Search projects"><select id="filter" aria-label="Filter projects"><option value="all">All project areas</option><option value="core">Core architecture</option><option value="engine">Engines & capabilities</option><option value="adapters">Adapters & interfaces</option><option value="public">Public sites & archives</option></select><button id="refresh" type="button">Refresh source metadata</button></div>
+<div class="projectgrid" id="project-grid" aria-live="polite" style="margin-top:16px"></div>
+</section>
+<section id="history">
+<div class="sectionhead"><div><div class="eyebrow">04 / ORIGIN → CURRENT</div><h2>Project lineage</h2></div><p>Chronology is drawn from the public repository records. Undated origin material stays undated; historical narratives are not presented as runtime telemetry.</p></div>
+<div class="timeline" id="timeline"></div>
+</section>
+<section id="evidence">
+<div class="sectionhead"><div><div class="eyebrow">05 / TRUST & VERIFICATION</div><h2>What this page can—and cannot—prove</h2></div><p>The public portal is an index and observability surface for public source metadata, not an administrative console.</p></div>
+<div class="boundary">
+<div class="panel"><h3>Evidence policy</h3><ul><li><b>Source published</b> means code or documentation exists in a repository.</li><li><b>CI recorded</b> means a specific workflow result is documented; it does not certify current runtime operation.</li><li><b>Contract integrated</b> means interfaces or contracts have merged; it does not prove all providers or workers are connected.</li><li><b>Runtime verified</b> requires a direct health check and an execution receipt for that exact capability.</li><li><b>Production verified</b> requires the ADAM proof gates and an explicit promotion decision.</li></ul></div>
+<div class="panel"><h3>Current documented boundaries</h3><div class="state"><span>GAIA factory architecture</span><b>Published</b></div><div class="state"><span>NEXUS snapshot convergence</span><b>In progress</b></div><div class="state"><span>Golden Atlas CI record</span><b>81 tests · 2026-12-04</b></div><div class="state"><span>NEXUS workflow registration</span><b>Unresolved in record</b></div><div class="state"><span>Cross-repository runtime</span><b>Not established</b></div><div class="state"><span>Public site deployment</span><b>Pending Pages workflow</b></div></div>
+</div>
+</section>
+<section id="surfaces">
+<div class="sectionhead"><div><div class="eyebrow">06 / PUBLIC ENTRY POINTS</div><h2>Connected front doors</h2></div><p>Each surface keeps its own purpose: public runtime entry, invitation, engineering source, interactive topology, or historical archive.</p></div>
+<div class="surfaces" id="surfaces-list"></div>
+</section>
+</main>
+<footer><div class="wrap footrow"><div>◈ THE ARCHITECT · NEXUS · THE NEXUS GENERATION<br>Public architecture and source map. Private credentials, enclave contents and customer data are excluded.</div><div>© 2026 Hamilton Brandon / GAIA Project<br><a href="https://github.com/machackabook/Gaia-The-Nexus-Generation">Source repository</a> · <a href="https://github.com/machackabook/NEXUS">NEXUS snapshot core</a></div></div></footer>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+let catalog=null,repoCache={};
+const safeLink=(label,url)=>{const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+const addText=(parent,tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;parent.append(e);return e};
+async function loadCatalog(){const r=await fetch("./projects.json",{cache:"no-store"});if(!r.ok)throw new Error("Project registry unavailable: "+r.status);catalog=await r.json();renderComponents();renderTimeline();renderSurfaces();await renderProjects()}
+function renderComponents(){const root=$("components");root.replaceChildren();catalog.components.forEach(item=>{const card=document.createElement("article");card.className="component";addText(card,"h3","",item.name);addText(card,"p","",item.role+" — "+item.function);addText(card,"span","tag",item.state);root.append(card)})}
+function renderTimeline(){const root=$("timeline");root.replaceChildren();catalog.timeline.forEach(item=>{const card=document.createElement("article");card.className="milestone";addText(card,"time","",item.date);addText(card,"h3","",item.title);addText(card,"p","",item.detail);root.append(card)})}
+function renderSurfaces(){const root=$("surfaces-list");root.replaceChildren();catalog.surfaces.forEach(item=>{const a=document.createElement("a");a.className="surface";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";addText(a,"b","",item.name);addText(a,"small","",item.purpose);root.append(a)})}
+async function githubMeta(project){if(!project.repo)return null;if(repoCache[project.repo])return repoCache[project.repo];const base="https://api.github.com/repos/"+project.repo;const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};const promise=(async()=>{const [repo,commits]=await Promise.all([fetch(base,{headers,cache:"no-store"}),fetch(base+"/commits?per_page=1",{headers,cache:"no-store"})]);if(!repo.ok)throw new Error("GitHub API "+repo.status);const data=await repo.json();let latest=null;if(commits.ok){const list=await commits.json();if(Array.isArray(list)&&list[0])latest=list[0]}return {data,latest}})();repoCache[project.repo]=promise;return promise}
+function formatDate(value){if(!value)return "date unavailable";const d=new Date(value);return Number.isNaN(d.getTime())?"date unavailable":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+async function makeProjectCard(p){const card=document.createElement("article");card.className="project";addText(card,"span","badge",p.state);addText(card,"h3","",p.name);addText(card,"p","",p.description);const meta=addText(card,"div","projectmeta","PUBLIC SOURCE · METADATA PENDING");if(p.repo){try{const live=await githubMeta(p);const row=live.data;meta.replaceChildren();const line=addText(meta,"div","repo-live","GITHUB · "+row.full_name+" · "+row.default_branch);addText(meta,"div","","Last pushed: "+formatDate(row.pushed_at)+" · Stars: "+row.stargazers_count+" · Forks: "+row.forks_count);if(live.latest){const c=live.latest.commit||{};const date=(c.author&&c.author.date)||(c.committer&&c.committer.date);addText(meta,"div","","Latest commit: "+String(live.latest.sha).slice(0,7)+" · "+formatDate(date));}else addText(meta,"div","repo-warn","Latest commit metadata unavailable");}catch(e){meta.textContent="GITHUB METADATA UNAVAILABLE · "+e.message;meta.className="projectmeta repo-warn"}}
+const links=document.createElement("div");links.className="projectlinks";(p.links||[]).forEach(l=>links.append(safeLink(l.label,l.url)));if(p.repo)links.append(safeLink("GitHub API ↗","https://github.com/"+p.repo));card.append(links);return card}
+async function renderProjects(){const root=$("project-grid");root.replaceChildren();const q=$("search").value.trim().toLowerCase(),f=$("filter").value;const selected=catalog.projects.filter(p=>(f==="all"||p.category===f)&&(!q||(p.name+" "+p.description+" "+p.repo+" "+p.state).toLowerCase().includes(q)));if(!selected.length){addText(root,"p","","No matching project entries.");return}const cards=await Promise.all(selected.map(makeProjectCard));cards.forEach(c=>root.append(c))}
+async function refresh(){repoCache={};$("api-state").textContent="PUBLIC SOURCE CHECK · RUNNING";$("api-led").classList.remove("good");$("checked-at").textContent="Querying public GitHub metadata…";try{await renderProjects();$("api-state").textContent="PUBLIC GITHUB METADATA · UPDATED";$("api-led").classList.add("good");$("checked-at").textContent="Checked "+new Date().toLocaleString()+" · repository metadata only"}catch(e){$("api-state").textContent="REGISTRY CHECK · WARNING";$("checked-at").textContent=e.message}}
+$("search").addEventListener("input",()=>{if(catalog)renderProjects()});$("filter").addEventListener("change",()=>{if(catalog)renderProjects()});$("refresh").addEventListener("click",refresh);
+loadCatalog().then(refresh).catch(e=>{$("api-state").textContent="PROJECT REGISTRY · UNAVAILABLE";$("checked-at").textContent=e.message;addText($("project-grid"),"p","","The project registry could not be loaded.")});
+})();
+</script>
+</body>
+</html>
