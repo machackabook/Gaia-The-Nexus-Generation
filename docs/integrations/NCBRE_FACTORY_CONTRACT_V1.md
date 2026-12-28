@@ -36,3 +36,7 @@ Only the exact observed state may be reported. A scheduler acknowledgment is not
 ## Promotion and safety
 
 Factory orchestration may schedule and collect evidence. It may not bypass NCBRE's network guard, target verification, operator submission gate, or ADAM promotion rules. Credentials remain in the worker's secret store, never in job envelopes.
+
+## Build dependency trust boundary
+
+Any Gradle-based NCBRE adapter, sidecar, or build component must satisfy the [GAIA Gradle Repository Authentication Gate v1](GRADLE_REPOSITORY_AUTHENTICATION_GATE_V1.md). Authentication material stays in the worker/CI secret store and never enters job or result envelopes. A successful dependency-resolution proof is separate from Bitcoin work verification, network submission, active-chain inclusion, and ADAM promotion evidence.
