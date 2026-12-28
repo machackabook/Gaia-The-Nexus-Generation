@@ -28,10 +28,10 @@ if ($gradleFiles.Count -gt 0) {
 
 $receipt = "build/gaia-auth/host-verification-receipt.json"
 $requireProof = if ($gradleFiles.Count -gt 0) { "--require-runtime-proof" } else { $null }
-$args = @("scripts/verify_gradle_repository_auth.py", "--evidence-path", $receipt)
-if ($requireProof) { $args += $requireProof }
+$pyArgs = @("scripts/verify_gradle_repository_auth.py", "--evidence-path", $receipt)
+if ($requireProof) { $pyArgs += $requireProof }
 
-& python @args
+& python @pyArgs
 if ($LASTEXITCODE -ne 0) {
     throw "GAIA Gradle authentication verification failed with exit code $LASTEXITCODE."
 }
