@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -25,11 +26,12 @@ SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 def gradle_files(root: Path) -> list[Path]:
     found = []
-    for path in root.rglob("*"):
-        if not path.is_file() or any(part in SKIP_DIRS for part in path.parts):
-            continue
-        if path.name.endswith(".gradle") or path.name.endswith(".gradle.kts") or path.name == "gradle.properties":
-            found.append(path)
+    for current, directories, filenames in os.walk(root):
+        directories[:] = [name for name in directories if name not in SKIP_DIRS]
+        base = Path(current)
+        for name in filenames:
+            if name.endswith(".gradle") or name.endswith(".gradle.kts") or name == "gradle.properties":
+                found.append(base / name)
     return sorted(found)
 
 
