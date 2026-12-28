@@ -140,3 +140,9 @@ The recovered Golden Army attribution and v3 runtime are published in this repos
 - **IP provenance manifest:** [golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json](golden-army/GOLDEN_ARMY_IP_PROVENANCE_2026-09-25.json)
 
 **Attribution:** © 2026 Hamilton Brandon / Golden Army Protocol - All Rights Reserved.
+
+## Gradle Repository Authentication Gate
+
+The Gradle 9.2.1 `AuthenticationContainer` is now defined as a first-class dependency trust gate. The integration adds a static policy verifier, a required authenticated-resolution proof contract for Gradle-enabled projects, a GitHub Actions workflow, and a GAIASWINDOW host verifier.
+
+See [Gradle Repository Authentication Gate v1](docs/integrations/GRADLE_REPOSITORY_AUTHENTICATION_GATE_V1.md). The current repository is Python-first and has no Gradle build, so this gate must report `NOT_APPLICABLE` here rather than inventing an authenticated Gradle pass. Any future Gradle project must provide a real probe task and proof receipt before ADAM promotion eligibility.
