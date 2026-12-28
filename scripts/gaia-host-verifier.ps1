@@ -1,39 +1,30 @@
 [CmdletBinding()]
-param(
-    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-)
-
+param([string]$RepositoryRoot = "C:\Users\Azaze\Gaia-The-Nexus-Generation")
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path $RepositoryRoot).Path
-Set-Location $root
+$verifier = Join-Path $PSScriptRoot "verify_gradle_repository_auth.py"
+$proof = Join-Path $root "build\gaia-auth\authentication-proof.json"
+$receipt = Join-Path $root "build\gaia-auth\host-verification-receipt.json"
+$probe = Join-Path $env:TEMP ("gaia-gradle-auth-detect-" + $PID + ".json")
 
-$gradleFiles = Get-ChildItem -Path $root -Recurse -File -Include "*.gradle","*.gradle.kts" |
-    Where-Object { $_.FullName -notmatch '[\\/](\.git|\.gradle|build|node_modules)[\\/]' }
+# Let the shared Python verifier discover Gradle files with a pruned os.walk.
+& python $verifier --root $root --proof-path $proof --evidence-path $probe
+if ($LASTEXITCODE -ne 0) { throw "GAIA Gradle static policy check failed: exit $LASTEXITCODE" }
+$discovery = Get-Content -LiteralPath $probe -Raw | ConvertFrom-Json
+$hasGradle = $discovery.applicability -eq "APPLICABLE"
 
-if ($gradleFiles.Count -gt 0) {
+if ($hasGradle) {
     $wrapper = Join-Path $root "gradlew.bat"
-    if (-not (Test-Path $wrapper)) {
-        throw "Gradle project detected but gradlew.bat is missing. Refusing unpinned Gradle execution."
-    }
-    $probeTask = $env:GAIA_GRADLE_AUTH_PROBE_TASK
-    if ([string]::IsNullOrWhiteSpace($probeTask)) {
-        throw "Set GAIA_GRADLE_AUTH_PROBE_TASK to the project task that performs real authenticated dependency resolution."
-    }
+    if (-not (Test-Path $wrapper)) { throw "Gradle project detected but gradlew.bat is missing; refusing unpinned Gradle execution." }
+    $task = $env:GAIA_GRADLE_AUTH_PROBE_TASK
+    if ([string]::IsNullOrWhiteSpace($task)) { throw "GAIA_GRADLE_AUTH_PROBE_TASK is required for authenticated dependency resolution." }
     $env:GAIA_GRADLE_AUTH_PROOF_PATH = "build/gaia-auth/authentication-proof.json"
-    & $wrapper --no-daemon $probeTask
-    if ($LASTEXITCODE -ne 0) {
-        throw "Authenticated Gradle resolution task failed with exit code $LASTEXITCODE."
-    }
+    & $wrapper --no-daemon $task
+    if ($LASTEXITCODE -ne 0) { throw "Authenticated Gradle resolution failed: exit $LASTEXITCODE" }
 }
 
-$receipt = "build/gaia-auth/host-verification-receipt.json"
-$requireProof = if ($gradleFiles.Count -gt 0) { "--require-runtime-proof" } else { $null }
-$pyArgs = @("scripts/verify_gradle_repository_auth.py", "--evidence-path", $receipt)
-if ($requireProof) { $pyArgs += $requireProof }
-
+$pyArgs = @($verifier, "--root", $root, "--proof-path", $proof, "--evidence-path", $receipt)
+if ($hasGradle) { $pyArgs += "--require-runtime-proof" }
 & python @pyArgs
-if ($LASTEXITCODE -ne 0) {
-    throw "GAIA Gradle authentication verification failed with exit code $LASTEXITCODE."
-}
-
+if ($LASTEXITCODE -ne 0) { throw "GAIA authentication gate failed: exit $LASTEXITCODE" }
 Write-Output "GAIASWINDOW_HOST_VERIFICATION_COMPLETE"
