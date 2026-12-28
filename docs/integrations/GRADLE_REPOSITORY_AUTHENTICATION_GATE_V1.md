@@ -112,7 +112,7 @@ Configure:
 
 ## GAIASWINDOW host integration
 
-Run `scripts/gaia-host-verifier.ps1` from the repository root after checkout/sync. It runs the same policy verifier used by CI, optionally executes the configured authenticated-resolution task, and writes a local host receipt. The host receipt is machine-local evidence and must not be committed or uploaded with public artifacts unless reviewed and sanitized.
+Run `scripts/gaia-host-verifier.cmd` from the repository root on Windows; `scripts/gaia-host-verifier.ps1` is the PowerShell alternative. Both invoke the shared policy verifier, optionally execute the configured authenticated-resolution task, and write a local host receipt. The host receipt is machine-local evidence and must not be committed or uploaded with public artifacts unless reviewed and sanitized.
 
 ## Evidence and promotion rules
 
