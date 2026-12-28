@@ -71,3 +71,7 @@ Asset mining is read-only public discovery by default. It can reconcile addresse
 ⠉⠗⠽⠏⠞⠊⠉ ⠛⠁⠊⠁ ⠋⠁⠉⠞⠕⠗⠽ ⠥⠝⠊⠧⠑⠗⠎⠁⠇ ⠍⠊⠝⠊⠝⠛
 
 This file specifies the integration boundary. It does not claim that all six worker families are already deployed.
+
+## Repository authentication and dependency provenance
+
+Repository access used by future factory adapters or build tooling is governed by the [GAIA Gradle Repository Authentication Gate v1](integrations/GRADLE_REPOSITORY_AUTHENTICATION_GATE_V1.md). Credentials remain in protected secret stores, repository URLs must use HTTPS, and authenticated dependency resolution must produce a digest-bearing proof receipt. A source-adapter registration or successful scheduler acknowledgment is not evidence that a private dependency was authenticated or resolved.

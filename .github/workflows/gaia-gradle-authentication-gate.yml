@@ -1,0 +1,77 @@
+name: GAIA Gradle Repository Authentication Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gaia-gradle-auth-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  repository-authentication:
+    name: Repository authentication and provenance gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GAIA_GRADLE_AUTH_PROBE_TASK: ${{ vars.GAIA_GRADLE_AUTH_PROBE_TASK }}
+      GAIA_MAVEN_REPOSITORY_USER: ${{ secrets.GAIA_MAVEN_REPOSITORY_USER }}
+      GAIA_MAVEN_REPOSITORY_PASSWORD: ${{ secrets.GAIA_MAVEN_REPOSITORY_PASSWORD }}
+      GAIA_GRADLE_AUTH_PROOF_PATH: build/gaia-auth/authentication-proof.json
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up JDK for Gradle projects
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Detect Gradle project
+        id: gradle
+        shell: bash
+        run: |
+          if find . -type d \( -name .git -o -name .gradle -o -name build -o -name node_modules \) -prune -o -type f \( -name '*.gradle' -o -name '*.gradle.kts' \) -print -quit | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Require wrapper and authenticated-resolution probe
+        if: steps.gradle.outputs.present == 'true'
+        shell: bash
+        run: |
+          test -f ./gradlew || { echo "::error::Gradle project must commit its Gradle wrapper."; exit 1; }
+          test -n "$GAIA_GRADLE_AUTH_PROBE_TASK" || { echo "::error::Set repository variable GAIA_GRADLE_AUTH_PROBE_TASK to a task that performs real authenticated resolution."; exit 1; }
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace "$GAIA_GRADLE_AUTH_PROBE_TASK"
+
+      - name: Verify static policy and runtime proof
+        shell: bash
+        run: |
+          if [ "${{ steps.gradle.outputs.present }}" = "true" ]; then
+            python scripts/verify_gradle_repository_auth.py --require-runtime-proof
+          else
+            python scripts/verify_gradle_repository_auth.py
+          fi
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaia-gradle-authentication-evidence-${{ github.run_id }}
+          path: build/gaia-auth/
+          if-no-files-found: warn
+          retention-days: 90
