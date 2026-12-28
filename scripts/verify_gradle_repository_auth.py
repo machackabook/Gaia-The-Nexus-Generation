@@ -94,11 +94,19 @@ def validate_runtime_proof(path: Path) -> tuple[bool, list[str], dict | None]:
                 issues.append(f"RUNTIME_PROOF_REPOSITORY_{index}_IDENTITY_INCOMPLETE")
             if not SHA256.fullmatch(str(item.get("resolved_artifact_sha256", ""))):
                 issues.append(f"RUNTIME_PROOF_REPOSITORY_{index}_DIGEST_INVALID")
-    serialized = json.dumps(proof).lower()
-    for marker in ("password", "authorization", "bearer ", "access_token", "refresh_token"):
-        if marker in serialized and marker not in {"password"}:
-            issues.append("RUNTIME_PROOF_MAY_CONTAIN_SECRET_MATERIAL")
-            break
+    def has_secret_key(value):
+        if isinstance(value, dict):
+            for key, nested in value.items():
+                if re.search(r"(password|authorization|access[_-]?token|refresh[_-]?token|client[_-]?secret|api[_-]?key)", str(key), re.I):
+                    return True
+                if has_secret_key(nested):
+                    return True
+        elif isinstance(value, list):
+            return any(has_secret_key(item) for item in value)
+        return False
+
+    if has_secret_key(proof):
+        issues.append("RUNTIME_PROOF_MAY_CONTAIN_SECRET_MATERIAL")
     return not issues, issues, proof
 
 
